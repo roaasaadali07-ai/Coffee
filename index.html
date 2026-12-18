@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُحمصات نجد | قهوة مختصة وكوكيز وحلى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --paper: #fcfaf6;
+      --espresso: #1c1411;
+      --roast: #3b261e;
+      --gold: #c9ab73;
+      --gold-soft: #e6d7b8;
+      --muted: #6d6159;
+      --line: rgba(59, 38, 30, 0.14);
+      --wa: #1b8a4b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--espresso);
+      font-family: 'Tajawal', sans-serif;
+      padding-bottom: 96px;
+      overflow-x: hidden;
+    }
+
+    /* جليتر ذهبي مطفي يميل للأبيض في الزاوية العلوية اليمنى */
+    .top-right-glitter {
+      position: fixed;
+      top: -40px;
+      right: -40px;
+      width: 310px;
+      height: 250px;
+      pointer-events: none;
+      z-index: 250;
+      border-bottom-left-radius: 170px;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(255, 253, 247, 0.92), rgba(235, 222, 194, 0.45) 45%, transparent 72%),
+        repeating-radial-gradient(circle at 80% 20%, rgba(255,255,255,0.7) 0 1px, transparent 1px 6px),
+        linear-gradient(135deg, rgba(255, 252, 245, 0.72), rgba(212, 188, 138, 0.34));
+      filter: blur(0.35px) contrast(1.04);
+      box-shadow: 0 10px 35px rgba(201, 171, 115, 0.18);
+      opacity: 0.88;
+    }
+    .top-right-glitter::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-bottom-left-radius: 155px;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.95) 1.1px, transparent 1.2px),
+        radial-gradient(rgba(206,176,116,0.75) 1px, transparent 1.2px);
+      background-size: 19px 19px, 27px 27px;
+      background-position: 0 0, 9px 12px;
+      opacity: 0.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(246, 242, 235, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 18px 10px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-left: 18px;
+    }
+    .brand-kicker {
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .brand h1 {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      line-height: 1.05;
+      color: var(--espresso);
+      font-weight: 700;
+    }
+    .glitter-caption {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #6b5632;
+      background: linear-gradient(90deg, rgba(255,253,248,0.92), rgba(226,207,168,0.52));
+      border: 1px solid rgba(196, 167, 111, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .cart-trigger {
+      background: var(--espresso);
+      color: var(--gold-soft);
+      border: 1px solid rgba(201, 171, 115, 0.45);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .nav-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-row::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: transparent;
+      color: var(--roast);
+      border: 1px solid var(--line);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+    .nav-btn.active {
+      background: var(--roast);
+      color: var(--paper);
+      border-color: var(--roast);
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 18px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1b1310 0%, #2f1e17 58%, #473226 100%);
+      color: var(--paper);
+      border-radius: 26px;
+      padding: 32px 24px;
+      border: 1px solid rgba(201, 171, 115, 0.35);
+      box-shadow: 0 20px 45px rgba(28, 20, 17, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero .tag {
+      display: inline-block;
+      color: var(--gold-soft);
+      font-size: 12px;
+      border: 1px solid rgba(230, 215, 184, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(28px, 4.6vw, 44px);
+      line-height: 1.2;
+      max-width: 680px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: rgba(252, 250, 246, 0.85);
+      font-size: 15px;
+      max-width: 580px;
+      line-height: 1.75;
+    }
+    .hero-controls {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--espresso);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Sections */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 28px 0 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+    .section-head h3 {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      color: var(--espresso);
+    }
+    .section-head span { font-size: 13px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(28, 20, 17, 0.05);
+    }
+    .card-media {
+      height: 185px;
+      background: #ebe3d5;
+      position: relative;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .chip {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(28, 20, 17, 0.82);
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 15px; }
+    .card-body h4 {
+      font-family: 'Amiri', serif;
+      font-size: 21px;
+      margin-bottom: 4px;
+      color: var(--espresso);
+    }
+    .card-body p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .card-foot {
+      padding: 0 15px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--roast);
+    }
+    .add-btn {
+      background: var(--roast);
+      color: var(--paper);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Pages */
+    .page-panel {
+      display: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      margin-top: 20px;
+      line-height: 1.9;
+    }
+    .page-panel.active { display: block; }
+    .page-panel h3 {
+      font-family: 'Amiri', serif;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    /* Bottom bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: var(--espresso);
+      color: var(--paper);
+      border-top: 1px solid rgba(201, 171, 115, 0.35);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .bottom-bar strong { color: var(--gold-soft); }
+    .wa-btn {
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    /* Cart Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 12, 0.6);
+      display: none;
+      justify-content: flex-end;
+      z-index: 300;
+    }
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: min(410px, 100%);
+      height: 100%;
+      background: var(--paper);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .drawer-list { flex: 1; overflow-y: auto; margin: 14px 0; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .qty-box { display: flex; align-items: center; gap: 7px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      border: 1px solid var(--line); background: #fff; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-right-glitter" aria-hidden="true"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="top-row">
+        <div class="brand">
+          <span class="brand-kicker">الرياض • جدة • الخبر</span>
+          <h1>مُحمصات نجد</h1>
+          <div class="glitter-caption">✦ تحميص يومي • ضيافة تليق بذائقتك</div>
+        </div>
+        <button class="cart-trigger" onclick="openCart(true)">السلة (<span id="cartCountTop">0</span>)</button>
+      </div>
+      <nav class="nav-row">
+        <button class="nav-btn active" onclick="switchView('store', 'all', this)">المتجر</button>
+        <button class="nav-btn" onclick="switchView('store', 'coffee', this)">أنواع القهوة</button>
+        <button class="nav-btn" onclick="switchView('store', 'cookies', this)">الكوكيز</button>
+        <button class="nav-btn" onclick="switchView('store', 'desserts', this)">الحلى</button>
+        <button class="nav-btn" onclick="switchView('branches', null, this)">الفروع</button>
+        <button class="nav-btn" onclick="switchView('story', null, this)">حكايتنا</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="heroBlock">
+      <span class="tag">إصدار الشتاء الفاخر</span>
+      <h2>قهوة تروي المزاج، وكوكيز يذوب من أول لقمة.</h2>
+      <p>اختر محصولك أو صينية ضيافتك، وخلّ الطلب يوصلك حار ومرتب على واتساب بدون تعقيد.</p>
+      <div class="hero-controls">
+        <input id="searchInput" class="search-box" type="search" placeholder="دوّر عن إثيوبي، كوكيز، تشيز كيك..." oninput="renderCatalog()">
+      </div>
+    </section>
+
+    <section id="storeView">
+      <div id="coffeeBlock">
+        <div class="section-head">
+          <h3>أنواع القهوة</h3>
+          <span>محاصيل مختصة وإسبريسو</span>
+        </div>
+        <div class="grid" id="coffeeGrid"></div>
+      </div>
+
+      <div id="cookiesBlock">
+        <div class="section-head">
+          <h3>الكوكيز</h3>
+          <span>مخبوز يوميًا بأطراف مقرمشة</span>
+        </div>
+        <div class="grid" id="cookiesGrid"></div>
+      </div>
+
+      <div id="dessertsBlock">
+        <div class="section-head">
+          <h3>الحلى</h3>
+          <span>ضيافة راقية للجمعات</span>
+        </div>
+        <div class="grid" id="dessertsGrid"></div>
+      </div>
+    </section>
+
+    <section class="page-panel" id="branchesView">
+      <h3>فروعنا وأوقات الاستقبال</h3>
+      <p><strong>الرياض — حي حطين:</strong> يوميًا من 6:30 ص إلى 1:00 ص.</p>
+      <p><strong>جدة — طريق الأمير سلطان:</strong> يوميًا من 7:00 ص إلى 1:30 ص.</p>
+      <p><strong>الخبر — الكورنيش:</strong> يوميًا من 7:00 ص إلى 12:30 ص.</p>
+    </section>
+
+    <section class="page-panel" id="storyView">
+      <h3>حكايتنا</h3>
+      <p>بدأت مُحمصات نجد بفكرة بسيطة: نجمع بين دقة التحميص المختص ودفء الضيافة السعودية. ننتقي حبوبنا بعناية، ونخبز الكوكيز والحلى يوميًا لتصل بجودتها الكاملة.</p>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div>الإجمالي: <strong id="totalBar">0 ر.س</strong> (<span id="countBar">0</span> صنف)</div>
+    <button class="wa-btn" onclick="openCart(true)">إتمام الطلب عبر واتساب</button>
+  </div>
+
+  <div class="backdrop" id="cartBackdrop" onclick="if(event.target===this)openCart(false)">
+    <aside class="drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-family:'Amiri',serif;font-size:26px;">سلة الضيافة</h3>
+          <button onclick="openCart(false)" style="border:none;background:none;font-size:20px;cursor:pointer;">✕</button>
+        </div>
+        <div class="drawer-list" id="cartList"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:12px;">
+          <span>المجموع</span>
+          <span id="drawerTotal">0 ر.س</span>
+        </div>
+        <button class="wa-btn" style="width:100%;" onclick="sendOrder()">أرسل الطلب على واتساب</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function art(title, sub, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+        </linearGradient></defs>
+        <rect width="600" height="420" fill="url(#g)"/>
+        <circle cx="300" cy="195" r="108" fill="rgba(255,250,240,0.14)" stroke="rgba(230,215,184,0.55)" stroke-width="2"/>
+        <circle cx="300" cy="195" r="76" fill="rgba(28,20,17,0.35)"/>
+        <text x="300" y="205" text-anchor="middle" fill="#f5ead2" font-size="34" font-family="Amiri, serif">${title}</text>
+        <text x="300" y="345" text-anchor="middle" fill="rgba(252,250,246,0.82)" font-size="20" font-family="Tajawal, sans-serif">${sub}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const products = [
+      { id: 1, cat: "coffee", badge: "محصول مميز", name: "إثيوبيا قوجي — 250 جم", desc: "إيحاءات ياسمين وخوخ أبيض، مناسب للتقطير.", price: 68, img: art("قوجي", "إثيوبيا • V60", "#2d1d17", "#694734") },
+      { id: 2, cat: "coffee", badge: "الأكثر طلبًا", name: "كولومبيا ويلا — 250 جم", desc: "كراميل داكن وشوكولاتة محمصة بتوازن عالي.", price: 64, img: art("ويلا", "كولومبيا • إسبريسو", "#1f1612", "#4e3528") },
+      { id: 3, cat: "coffee", badge: "قهوة سعودية", name: "خلطة الديوان بالهيل", desc: "تحميصة خفيفة ذهبية مع هيل فاخر وزعفران.", price: 46, img: art("الديوان", "قهوة سعودية • هيل", "#5d4324", "#9a7746") },
+      { id: 4, cat: "cookies", badge: "دافئ", name: "كوكيز دارك شوكليت وملح البحر", desc: "حشوة جاناش غنية مع رشة ملح خفيفة.", price: 18, img: art("دارك كوكيز", "شوكولاتة داكنة", "#261813", "#593b2c") },
+      { id: 5, cat: "cookies", badge: "كلاسيك", name: "كوكيز فانيلا مدغشقر", desc: "قوام طري من الداخل ومقرمش من الأطراف.", price: 16, img: art("فانيلا", "كوكيز كلاسيك", "#7c5b3b", "#b89368") },
+      { id: 6, cat: "cookies", badge: "بوكس ضيافة", name: "بوكس 6 حبات كوكيز مشكل", desc: "تشكيلة مختارة تناسب الجلسات والهدايا.", price: 89, img: art("بوكس 6", "تشكيلة كوكيز", "#3a251c", "#8f6c47") },
+      { id: 7, cat: "desserts", badge: "فاخر", name: "تشيز كيك الزعفران", desc: "طبقة كريمية ناعمة بلمسة زعفران أصيل.", price: 26, img: art("زعفران", "تشيز كيك", "#6b4c23", "#c59e58") },
+      { id: 8, cat: "desserts", badge: "توقيعنا", name: "كيكة التمر بالبندق", desc: "إسفنجية دافئة مع صوص توفي وبندق محمص.", price: 24, img: art("تمر وبندق", "حلى شتوي", "#3b2317", "#7d5133") }
+    ];
+
+    const cart = {};
+    let activeCat = "all";
+
+    function switchView(view, cat, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const isStore = view === "store";
+      document.getElementById("storeView").style.display = isStore ? "block" : "none";
+      document.getElementById("heroBlock").style.display = isStore ? "block" : "none";
+      document.getElementById("branchesView").classList.toggle("active", view === "branches");
+      document.getElementById("storyView").classList.toggle("active", view === "story");
+
+      if (isStore && cat) {
+        activeCat = cat;
+        renderCatalog();
+      }
+    }
+
+    function cardHTML(item) {
+      return `
+        <article class="card">
+          <div class="card-media">
+            <span class="chip">${item.badge}</span>
+            <img src="${item.img}" alt="${item.name}">
+          </div>
+          <div class="card-body">
+            <h4>${item.name}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <div class="card-foot">
+            <span class="price">${item.price} ر.س</span>
+            <button class="add-btn" onclick="changeQty(${item.id}, 1)">أضف للسلة</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const match = p => (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+
+      const coffee = products.filter(p => p.cat === "coffee" && match(p));
+      const cookies = products.filter(p => p.cat === "cookies" && match(p));
+      const desserts = products.filter(p => p.cat === "desserts" && match(p));
+
+      document.getElementById("coffeeBlock").style.display = (activeCat === "all" || activeCat === "coffee") ? "block" : "none";
+      document.getElementById("cookiesBlock").style.display = (activeCat === "all" || activeCat === "cookies") ? "block" : "none";
+      document.getElementById("dessertsBlock").style.display = (activeCat === "all" || activeCat === "desserts") ? "block" : "none";
+
+      document.getElementById("coffeeGrid").innerHTML = coffee.map(cardHTML).join("") || "<p>ما فيه نتائج مطابقة.</p>";
+      document.getElementById("cookiesGrid").innerHTML = cookies.map(cardHTML).join("") || "<p>ما فيه نتائج مطابقة.</p>";
+      document.getElementById("dessertsGrid").innerHTML = desserts.map(cardHTML).join("") || "<p>ما فيه نتائج مطابقة.</p>";
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCart();
+    }
+
+    function openCart(open) {
+      document.getElementById("cartBackdrop").classList.toggle("open", open);
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart);
+      const list = document.getElementById("cartList");
+      if (!entries.length) {
+        list.innerHTML = "<p style='color:#6d6159;padding:16px 0;'>السلة فاضية حاليًا، اختر اللي يعجبك.</p>";
+        return;
+      }
+      list.innerHTML = entries.map(([id, qty]) => {
+        const item = products.find(p => p.id === Number(id));
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;font-size:14px;">${item.name}</div>
+              <div style="font-size:12px;color:#6d6159;">${item.price * qty} ر.س</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateCart() {
+      let count = 0, total = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = products.find(p => p.id === Number(id));
+        if (item) { count += qty; total += item.price * qty; }
+      }
+      document.getElementById("cartCountTop").textContent = count;
+      document.getElementById("countBar").textContent = count;
+      document.getElementById("totalBar").textContent = `${total} ر.س`;
+      document.getElementById("drawerTotal").textContent = `${total} ر.س`;
+      renderCart();
+    }
+
+    function sendOrder() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return alert("اختر صنف واحد على الأقل قبل الإرسال.");
+      const lines = ["السلام عليكم، حاب أطلب من مُحمصات نجد:"];
+      let total = 0;
+      entries.forEach(([id, qty]) => {
+        const item = products.find(p => p.id === Number(id));
+        const sub = item.price * qty;
+        total += sub;
+        lines.push(`• ${item.name} × ${qty} = ${sub} ر.س`);
+      });
+      lines.push(`المجموع: ${total} ر.س`);
+      const phone = "966500000000";
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+
+    renderCatalog();
+    updateCart();
+  </script>
+</body>
+</html>
